@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#260b14">
+<title>Jogos de cartas</title>
+<style>
+@font-face{font-family:Caprasimo;src:url(fontes/caprasimo.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;src:url(fontes/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--noite:#260b14;--vinho2:#4b1021;--texto:#fdf1e3;--suave:#dcb3b3;--azul:#1c4c9c;--sol:#f6bb3f;--tinta:#23131a;--linha:#7d3547;--tit:Caprasimo,Georgia,serif;
+--azulejo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23f6f3ea' d='M0 0h40v40H0z'/%3E%3Cg fill='none' stroke='%231c4c9c' stroke-width='2.600'%3E%3Ccircle r='11'/%3E%3Ccircle cx='40' r='11'/%3E%3Ccircle cy='40' r='11'/%3E%3Ccircle cx='40' cy='40' r='11'/%3E%3C/g%3E%3Cg fill='%231c4c9c'%3E%3Ccircle r='5.500'/%3E%3Ccircle cx='40' r='5.500'/%3E%3Ccircle cy='40' r='5.500'/%3E%3Ccircle cx='40' cy='40' r='5.500'/%3E%3Cpath d='M20 5c4 6 4 9 0 15-4-6-4-9 0-15zM20 35c4-6 4-9 0-15-4 6-4 9 0 15zM5 20c6-4 9-4 15 0-6 4-9 4-15 0zM35 20c-6-4-9-4-15 0 6 4 9 4 15 0z'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='3.600' fill='%23f6bb3f'/%3E%3C/svg%3E");}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--noite);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--texto);font:500 16px/1.4 Figtree,system-ui,sans-serif;background:radial-gradient(120% 70% at 50% 30%,#46121f,var(--noite) 75%) fixed}
+.faixa{height:calc(84px + env(safe-area-inset-top));background:var(--azulejo) 50% 100%/50px;border-bottom:6px solid var(--sol)}
+main{max-width:460px;margin:0 auto;padding:24px 14px max(24px,env(safe-area-inset-bottom))}
+h1,h2{margin:0;font-family:var(--tit);font-weight:400;line-height:1.05}
+h1{font-size:40px;text-align:center;text-wrap:balance}
+p{margin:0;color:var(--suave);font-size:15px}
+.sub{text-align:center;margin:8px 0 22px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+a{display:flex;align-items:center;gap:18px;padding:14px 18px 14px 14px;border-radius:18px;background:var(--vinho2);border:2px solid var(--linha);color:inherit;text-decoration:none;box-shadow:0 4px 0 #1a060d;touch-action:manipulation;transition:transform .08s,box-shadow .08s}
+a:active{transform:translateY(3px);box-shadow:0 1px 0 #1a060d}
+a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+h2{font-size:27px;margin-bottom:4px}
+.carta{flex:none;width:72px;height:102px;border-radius:9px;background:linear-gradient(160deg,#fffdf7,#f3ecdd);display:grid;place-items:center;transform:rotate(-4deg);box-shadow:0 2px 6px #0007}
+li:nth-child(even) .carta{transform:rotate(4deg)}
+.carta svg{width:54px;height:54px;fill:currentColor}
+@media(min-width:800px){main{max-width:900px;padding-top:44px}h1{font-size:54px}.sub{margin-bottom:34px}ul{grid-template-columns:repeat(3,1fr)}a{flex-direction:column;text-align:center;padding:24px 18px;height:100%}.carta{width:100px;height:142px}.carta svg{width:74px;height:74px}}
+@media(prefers-reduced-motion:reduce){a{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="K" viewBox="0 0 24 24"><path d="M2.500 7.500 7.500 12 12 4l4.500 8 5-4.500L19.500 18h-15zM4.500 19.500h15V22h-15z"/><circle cx="12" cy="3" r="1.700"/><circle cx="2.500" cy="6.500" r="1.500"/><circle cx="21.500" cy="6.500" r="1.500"/></symbol>
+<symbol id="peixe" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M1 12c2.600-4.600 6-6.800 9.800-6.800 3 0 5.500 1.700 7.400 4.300L23 5.500c-1.200 4.300-1.200 8.700 0 13l-4.800-4c-1.900 2.600-4.400 4.300-7.400 4.300C7 18.800 3.600 16.600 1 12zm6-2.800a1.400 1.400 0 1 0 0 2.800 1.400 1.400 0 0 0 0-2.800z"/></symbol>
+<symbol id="burro" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6.200.5C9 2 10 4.600 10.200 7.200a7 7 0 0 1 3.600 0C14 4.600 15 2 17.800.5c1.500 3.300 1.200 6.700-.9 9.300.5 1.600.4 3.200 0 4.700.9 1 1.300 2.200 1.300 3.500 0 3.300-2.700 5.500-6.200 5.500S5.800 21.300 5.800 18c0-1.300.4-2.500 1.300-3.500-.4-1.500-.5-3.100 0-4.700C5 7.200 4.700 3.800 6.200.5zM9.300 11a1.200 1.200 0 1 0 0 2.400 1.200 1.200 0 0 0 0-2.400zm5.400 0a1.200 1.200 0 1 0 0 2.400 1.200 1.200 0 0 0 0-2.400zM9.800 17.500a.9 1.200 0 1 0 0 2.400.9 1.200 0 0 0 0-2.400zm4.400 0a.9 1.200 0 1 0 0 2.400.9 1.200 0 0 0 0-2.400z"/></symbol>
+</defs></svg>
+<div class="faixa"></div>
+<main>
+<h1>Jogos de cartas</h1>
+<p class="sub">Escolhe o que queres jogar.</p>
+<ul>
+<li><a href="../Presidente/"><span class="carta" style="color:#b57a10"><svg aria-hidden="true"><use href="#K"/></svg></span><div><h2>Presidente</h2><p>Livra-te das cartas primeiro.<br>4 a 6 jogadores</p></div></a></li>
+<li><a href="../Peixinho/"><span class="carta" style="color:#1c4c9c"><svg aria-hidden="true"><use href="#peixe"/></svg></span><div><h2>Peixinho</h2><p>Pede cartas e junta quatro iguais.<br>2 a 6 jogadores</p></div></a></li>
+<li><a href="../Burro/"><span class="carta" style="color:#23131a"><svg aria-hidden="true"><use href="#burro"/></svg></span><div><h2>Burro</h2><p>Assiste ao naipe e não fiques para o fim.<br>2 a 6 jogadores</p></div></a></li>
+</ul>
+</main>
+</body>
+</html>
